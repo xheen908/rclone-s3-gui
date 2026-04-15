@@ -1,0 +1,42 @@
+{
+  "name": "rclone-s3-gui",
+  "version": "1.0.0",
+  "description": "Eine einfache GUI zum Mounten von S3 mit Rclone",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.yourcompany.rclone-s3-gui",
+    "productName": "Rclone S3 Mount GUI",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*.map",
+      {
+        "from": "node_modules",
+        "filter": ["**/*"],
+        "to": "node_modules"
+      }
+    ],
+    "extraResources": [
+      "bin/rclone.exe"
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Rclone S3 Mount GUI</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="password"], select { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px; }
+        button:hover { background-color: #0056b3; }
+        .button-danger { background-color: #dc3545; }
+        .button-danger:hover { background-color: #c82333; }
+        .button-success { background-color: #28a745; }
+        .button-success:hover { background-color: #218838; }
+        .button-action { background-color: #17a2b8; margin-left: 5px;}
+        .button-action:hover { background-color: #138496; }
+        #messages { margin-top: 20px; padding: 10px; border: 1px solid #ddd; background-color: #f9f9f9; min-height: 50px; white-space: pre-wrap; }
+        .section { margin-bottom: 25px; padding: 15px; border: 1px solid #eee; border-radius: 5px; background-color: #fff; }
+        h1, h2 { color: #333; }
+        .mount-item { display: flex; align-items: center; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; background-color: #f9f9f9; border-radius: 4px; }
+        .mount-item-details { flex-grow: 1; }
+        .mount-item-actions { display: flex; align-items: center; }
+        .mount-item-actions button { margin-left: 5px; }
+        .mount-item-actions input[type="checkbox"] { margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Rclone S3 Mount GUI</h1>
+
+        <div class="section">
+            <h2>S3-Zugangsdaten konfigurieren</h2>
+            
+            <label for="provider">Cloud Anbieter:</label>
+            <select id="provider">
+                <option value="AWS">Amazon S3 (AWS)</option>
+                <option value="DigitalOcean">DigitalOcean Spaces</option>
+                <option value="MinIO">MinIO</option>
+                <option value="B2">Backblaze B2 (S3-kompatibel)</option>
+                <option value="GoogleCloudStorage">Google Cloud Storage (S3-kompatibel)</option>
+            </select>
+
+            <label for="accessKeyId">AWS Access Key ID:</label>
+            <input type="text" id="accessKeyId" placeholder="AKIAIOSFODNN7EXAMPLE">
+
+            <label for="secretAccessKey">AWS Secret Access Key:</label>
+            <input type="password" id="secretAccessKey" placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY">
+
+            <label for="endpoint">S3 Endpunkt (Optional, z.B. s3.eu-central-1.amazonaws.com oder für S3-kompatible Dienste):</label>
+            <input type="text" id="endpoint" placeholder="Standard AWS oder Ihr benutzerdefinierter Endpunkt">
+
+            <button id="saveConfigButton" class="button-success">Zugangsdaten speichern</button>
+        </div>
+
+        <div class="section">
+            <h2>Neue Mount-Konfiguration hinzufügen</h2>
+            <label for="newBucketName">S3 Bucket Name:</label>
+            <input type="text" id="newBucketName" placeholder="MeinS3Bucket">
+
+            <label for="newMountPath">Mount-Pfad (Laufwerksbuchstabe unter Windows, z.B. C: oder D:):</label>
+            <select id="newMountPath">
+                <option value="">Wählen Sie einen Laufwerksbuchstaben...</option>
+                <option value="D:">D:</option>
+                <option value="E:">E:</option>
+                <option value="F:">F:</option>
+                <option value="G:">G:</option>
+                <option value="H:">H:</option>
+                <option value="I:">I:</option>
+                <option value="J:">J:</option>
+                <option value="K:">K:</option>
+                <option value="L:">L:</option>
+                <option value="M:">M:</option>
+                <option value="N:">N:</option>
+                <option value="O:">O:</option>
+                <option value="P:">P:</option>
+                <option value="Q:">Q:</option>
+                <option value="R:">R:</option>
+                <option value="S:">S:</option>
+                <option value="T:">T:</option>
+                <option value="U:">U:</option>
+                <option value="V:">V:</option>
+                <option value="W:">W:</option>
+                <option value="X:">X:</option>
+                <option value="Y:">Y:</option>
+                <option value="Z:">Z:</option>
+            </select>
+            <div class="checkbox-container">
+                <input type="checkbox" id="newAutomountCheckbox">
+                <label for="newAutomountCheckbox">Automatisches Mounten beim Start</label>
+            </div>
+            <button id="addMountButton" class="button-action">Mount-Konfiguration hinzufügen</button>
+        </div>
+
+        <div class="section">
+            <h2>Gespeicherte Mount-Konfigurationen</h2>
+            <div id="mountConfigurationsList">
+                <!-- Hier werden die Mount-Konfigurationen dynamisch eingefügt -->
+                <p>Keine Mount-Konfigurationen gespeichert.</p>
+            </div>
+        </div>
+
+        <h2>Status / Meldungen:</h2>
+        <pre id="messages"></pre>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
